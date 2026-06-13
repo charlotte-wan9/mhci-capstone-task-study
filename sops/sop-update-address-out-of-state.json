@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "sop_id": "SOP-CON-003",
+    "version": "1.0",
+    "effective_date": "January 15, 2025",
+    "revision_date": "January 15, 2025",
+    "workflow": "Update contact information",
+    "prepared_by": "KM Operations",
+    "approved_by": "Policy Services Manager"
+  },
+  "title": "Update mailing address — out of state",
+  "purpose": "This SOP explains how to handle a mailing address update request when the new address is in a different state than the address currently on file.",
+  "scope": "Use this SOP only when the new mailing address is in a different state than the current address. Do not use this SOP if the new address is in the same state — follow the Update mailing address — same state SOP instead.",
+  "abbreviations": {},
+  "responsibilities": {
+    "Tier 3": "Authorize and process all out-of-state mailing address changes."
+  },
+  "procedure": [
+    { "step": 1, "action": "Ask for the complete new mailing address." },
+    { "step": 2, "action": "Confirm the new address is in a different state than the address currently on file." },
+    { "step": 3, "action": "Document the state change and the caller's request in the policy system notes." },
+    { "step": 4, "action": "Follow the Close call — escalation or transfer required SOP to transfer to Tier 3." }
+  ],
+  "state_scenario_variations": [],
+  "notes_and_cautions": [
+    {
+      "type": "Important",
+      "text": "Do not process an out-of-state address change without Tier 3 authorization. Out-of-state changes may affect premium, coverage eligibility, and state filing requirements."
+    }
+  ],
+  "references": [
+    "Update mailing address — same state SOP",
+    "Close call — escalation or transfer required SOP"
+  ],
+  "definitions": {},
+  "revision_history": [
+    { "version": "1.0", "date": "January 15, 2025", "change": "Initial release.", "author": "KM Operations", "approver": "Policy Services Manager" }
+  ]
+}

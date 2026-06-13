@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "sop_id": "SOP-VEH-001",
+    "version": "1.0",
+    "effective_date": "January 15, 2025",
+    "revision_date": "January 15, 2025",
+    "workflow": "Add or remove a vehicle",
+    "prepared_by": "KM Operations",
+    "approved_by": "Policy Services Manager"
+  },
+  "title": "Collect vehicle information for addition",
+  "purpose": "This SOP explains how to collect the required vehicle details from the caller before adding a vehicle to a policy.",
+  "scope": "Use this SOP before processing any vehicle addition. Do not use this SOP for vehicle removals.",
+  "abbreviations": {
+    "VIN": "vehicle identification number",
+    "GVWR": "gross vehicle weight rating"
+  },
+  "responsibilities": {},
+  "procedure": [
+    { "step": 1, "action": "Ask for the vehicle identification number (VIN)." },
+    { "step": 2, "action": "Ask for the vehicle year, make, and model." },
+    { "step": 3, "action": "Ask for the body type (for example, cargo van, pickup truck, or tractor)." },
+    { "step": 4, "action": "Ask for the gross vehicle weight rating (GVWR) in pounds." },
+    { "step": 5, "action": "Ask for the primary use of the vehicle." },
+    { "step": 6, "action": "Ask whether the garaging address differs from the policy address." },
+    { "step": 7, "action": "If the garaging address differs, collect the full garaging address." },
+    { "step": 8, "action": "Ask whether the vehicle is financed or leased." },
+    { "step": 9, "action": "If the vehicle is financed or leased, ask for the lienholder's full legal name and mailing address." },
+    { "step": 10, "action": "Record all information in the policy system." }
+  ],
+  "state_scenario_variations": [],
+  "notes_and_cautions": [
+    {
+      "type": "Note",
+      "text": "If the caller cannot provide the VIN during the call, advise them to submit it through the insured portal within 48 hours and follow the Close call — request pending, follow-up required SOP."
+    }
+  ],
+  "references": [
+    "Validate a VIN SOP",
+    "Add a vehicle — standard SOP"
+  ],
+  "definitions": {
+    "VIN": "A 17-character code that uniquely identifies a vehicle.",
+    "GVWR": "The maximum operating weight of a vehicle as specified by the manufacturer, including the vehicle, passengers, and cargo.",
+    "garaging address": "The primary location where the vehicle is stored overnight when not in use.",
+    "lienholder": "A financial institution or leasing company that holds a legal claim on a vehicle as security for a loan or lease."
+  },
+  "revision_history": [
+    { "version": "1.0", "date": "January 15, 2025", "change": "Initial release.", "author": "KM Operations", "approver": "Policy Services Manager" }
+  ]
+}

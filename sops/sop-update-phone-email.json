@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "sop_id": "SOP-CON-001",
+    "version": "1.0",
+    "effective_date": "January 15, 2025",
+    "revision_date": "January 15, 2025",
+    "workflow": "Update contact information",
+    "prepared_by": "KM Operations",
+    "approved_by": "Policy Services Manager"
+  },
+  "title": "Update phone number or email address",
+  "purpose": "This SOP explains how to update a phone number or email address on a commercial auto policy.",
+  "scope": "Use this SOP for phone number and email address changes only. Do not use this SOP for mailing address changes — follow the appropriate Update mailing address SOP instead.",
+  "abbreviations": {},
+  "responsibilities": {
+    "Tier 1": "Collect and update phone number and email address changes."
+  },
+  "procedure": [
+    { "step": 1, "action": "Ask for the new phone number or email address." },
+    { "step": 2, "action": "Read the new information back to the caller character by character to confirm accuracy." },
+    { "step": 3, "action": "For a phone number, ask whether this replaces the primary number or should be added as an alternate." },
+    { "step": 4, "action": "For an email address, ask whether this should be the primary contact email for policy documents." },
+    { "step": 5, "action": "Update the field in the policy system." },
+    { "step": 6, "action": "Confirm the update is saved by reading the field back from the policy system." },
+    { "step": 7, "action": "Follow the Close call — transaction completed SOP." }
+  ],
+  "state_scenario_variations": [],
+  "notes_and_cautions": [
+    {
+      "type": "Note",
+      "text": "Updating the policy email address does not update the insured portal login credentials. If the caller also needs portal access updated, direct them to the portal's account settings."
+    }
+  ],
+  "references": [
+    "Update mailing address — same state SOP",
+    "Update mailing address — out of state SOP",
+    "Close call — transaction completed SOP"
+  ],
+  "definitions": {},
+  "revision_history": [
+    { "version": "1.0", "date": "January 15, 2025", "change": "Initial release.", "author": "KM Operations", "approver": "Policy Services Manager" }
+  ]
+}

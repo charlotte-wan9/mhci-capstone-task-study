@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "sop_id": "SOP-VEH-007",
+    "version": "1.0",
+    "effective_date": "January 15, 2025",
+    "revision_date": "January 15, 2025",
+    "workflow": "Add or remove a vehicle",
+    "prepared_by": "KM Operations",
+    "approved_by": "Policy Services Manager"
+  },
+  "title": "Remove a vehicle — standard",
+  "purpose": "This SOP explains how to remove a vehicle from an active commercial auto policy.",
+  "scope": "Use this SOP for standard vehicle removal requests. Do not use this SOP if the vehicle has an open claim — follow the Remove a vehicle — open claim on vehicle SOP. Do not use this SOP if the vehicle is the only one on the policy — follow the Remove a vehicle — only vehicle on policy SOP.",
+  "abbreviations": {
+    "VIN": "vehicle identification number"
+  },
+  "responsibilities": {
+    "Tier 1": "Confirm vehicle details and initiate the request. Escalate removal processing to Tier 2.",
+    "Tier 2": "Process the endorsement and advise the caller of any return premium."
+  },
+  "procedure": [
+    { "step": 1, "action": "Ask which vehicle the caller wants to remove." },
+    { "step": 2, "action": "Read back the year, make, model, and last eight digits of the VIN to confirm." },
+    { "step": 3, "action": "Confirm the vehicle has no open claims in the policy system." },
+    { "step": 4, "action": "Confirm the vehicle is not the only scheduled vehicle on the policy." },
+    { "step": 5, "action": "Ask for the desired effective date." },
+    { "step": 6, "action": "If the effective date is in the past, follow the Add a vehicle — retroactive effective date SOP (same rules apply for removals)." },
+    { "step": 7, "action": "Process the vehicle removal endorsement in the policy system." },
+    { "step": 8, "action": "Advise the caller of any return premium credit and the expected timeline for it to appear." },
+    { "step": 9, "action": "Follow the Close call — transaction completed SOP." }
+  ],
+  "state_scenario_variations": [],
+  "notes_and_cautions": [],
+  "references": [
+    "Remove a vehicle — open claim on vehicle SOP",
+    "Remove a vehicle — only vehicle on policy SOP",
+    "Add a vehicle — retroactive effective date SOP",
+    "Close call — transaction completed SOP"
+  ],
+  "definitions": {
+    "return premium": "The portion of the paid premium refunded to the policyholder when coverage is reduced or cancelled mid-term.",
+    "scheduled vehicle": "A vehicle explicitly listed on the policy declarations page and covered under the policy terms."
+  },
+  "revision_history": [
+    { "version": "1.0", "date": "January 15, 2025", "change": "Initial release.", "author": "KM Operations", "approver": "Policy Services Manager" }
+  ]
+}

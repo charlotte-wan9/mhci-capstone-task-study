@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "sop_id": "SOP-CON-002",
+    "version": "1.0",
+    "effective_date": "January 15, 2025",
+    "revision_date": "January 15, 2025",
+    "workflow": "Update contact information",
+    "prepared_by": "KM Operations",
+    "approved_by": "Policy Services Manager"
+  },
+  "title": "Update mailing address — same state",
+  "purpose": "This SOP explains how to update a mailing address on a commercial auto policy when the new address is in the same state as the current address.",
+  "scope": "Use this SOP when the new mailing address is in the same state as the address currently on file. Do not use this SOP if the new address is in a different state — follow the Update mailing address — out of state SOP instead.",
+  "abbreviations": {},
+  "responsibilities": {
+    "Tier 2": "Process mailing address updates and issue the address change confirmation letter."
+  },
+  "procedure": [
+    { "step": 1, "action": "Ask for the complete new mailing address." },
+    { "step": 2, "action": "Confirm the street, city, state, and ZIP code with the caller." },
+    { "step": 3, "action": "Confirm the new address is in the same state as the current address on file." },
+    { "step": 4, "action": "Run the address validation check in the policy system." },
+    { "step": 5, "action": "If validation fails, read the address back to the caller and ask them to confirm it is correct." },
+    { "step": 6, "action": "Update the mailing address in the policy system." },
+    { "step": 7, "action": "Update the mailing address in the billing system." },
+    { "step": 8, "action": "Send the address change confirmation letter to both the old and new mailing address." },
+    { "step": 9, "action": "Follow the Close call — transaction completed SOP." }
+  ],
+  "state_scenario_variations": [],
+  "notes_and_cautions": [
+    {
+      "type": "Important",
+      "text": "Update the mailing address in both the policy system and the billing system. Updating one system only will cause billing statements and policy documents to be sent to different addresses."
+    },
+    {
+      "type": "Note",
+      "text": "A mailing address is not the same as a garaging address. If the caller's vehicle storage location is also changing, follow the appropriate vehicle update SOP."
+    }
+  ],
+  "references": [
+    "Update mailing address — out of state SOP",
+    "Update phone number or email address SOP",
+    "Close call — transaction completed SOP"
+  ],
+  "definitions": {
+    "mailing address": "The address to which all policy correspondence, billing statements, and legal notices are sent.",
+    "garaging address": "The primary location where a vehicle is stored overnight when not in use."
+  },
+  "revision_history": [
+    { "version": "1.0", "date": "January 15, 2025", "change": "Initial release.", "author": "KM Operations", "approver": "Policy Services Manager" }
+  ]
+}

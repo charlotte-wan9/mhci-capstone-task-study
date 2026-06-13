@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "sop_id": "SOP-VEH-006",
+    "version": "1.0",
+    "effective_date": "January 15, 2025",
+    "revision_date": "January 15, 2025",
+    "workflow": "Add or remove a vehicle",
+    "prepared_by": "KM Operations",
+    "approved_by": "Policy Services Manager"
+  },
+  "title": "Add a vehicle — heavy vehicle (GVWR exceeds 26,000 lbs)",
+  "purpose": "This SOP explains how to handle a vehicle addition request when the vehicle's gross vehicle weight rating exceeds 26,000 lbs, which requires underwriting review.",
+  "scope": "Use this SOP when the GVWR of the vehicle being added exceeds 26,000 lbs. Do not use this SOP for vehicles at or under 26,000 lbs GVWR — follow the Add a vehicle — standard SOP instead.",
+  "abbreviations": {
+    "GVWR": "gross vehicle weight rating"
+  },
+  "responsibilities": {
+    "Tier 2": "Collect vehicle information, open the pending endorsement, and submit the underwriting referral.",
+    "Underwriting": "Review and approve or decline the vehicle addition within 24–48 hours."
+  },
+  "procedure": [
+    { "step": 1, "action": "Advise the caller that vehicles with a GVWR exceeding 26,000 lbs require underwriting review before being added." },
+    { "step": 2, "action": "Follow the Collect vehicle information for addition SOP." },
+    { "step": 3, "action": "Follow the Validate a VIN SOP." },
+    { "step": 4, "action": "Open a pending endorsement in the policy system." },
+    { "step": 5, "action": "Submit an underwriting referral in the policy system." },
+    { "step": 6, "action": "Advise the caller that the review will take 24–48 hours." },
+    { "step": 7, "action": "Follow the Close call — request pending, follow-up required SOP." }
+  ],
+  "state_scenario_variations": [],
+  "notes_and_cautions": [
+    {
+      "type": "Caution",
+      "text": "Do not process or confirm the vehicle addition before underwriting approval is received."
+    }
+  ],
+  "references": [
+    "Add a vehicle — standard SOP",
+    "Collect vehicle information for addition SOP",
+    "Validate a VIN SOP",
+    "Close call — request pending, follow-up required SOP"
+  ],
+  "definitions": {
+    "GVWR": "The maximum operating weight of a vehicle as specified by the manufacturer, including the vehicle, passengers, and cargo.",
+    "underwriting referral": "A request submitted to the underwriting team for review of a policy change that falls outside standard processing authority."
+  },
+  "revision_history": [
+    { "version": "1.0", "date": "January 15, 2025", "change": "Initial release.", "author": "KM Operations", "approver": "Policy Services Manager" }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "sop_id": "SOP-VEH-009",
+    "version": "1.0",
+    "effective_date": "January 15, 2025",
+    "revision_date": "January 15, 2025",
+    "workflow": "Add or remove a vehicle",
+    "prepared_by": "KM Operations",
+    "approved_by": "Policy Services Manager"
+  },
+  "title": "Remove a vehicle — only vehicle on policy",
+  "purpose": "This SOP explains how to handle a vehicle removal request when the vehicle is the only scheduled vehicle on the policy.",
+  "scope": "Use this SOP only when the vehicle the caller wants to remove is the only vehicle on the policy. Removing the only vehicle will render the policy inactive. Do not use this SOP if there are other vehicles on the policy — follow the Remove a vehicle — standard SOP instead.",
+  "abbreviations": {},
+  "responsibilities": {},
+  "procedure": [
+    { "step": 1, "action": "Confirm the vehicle is the only scheduled vehicle on the policy." },
+    { "step": 2, "action": "Advise the caller that removing this vehicle will render the policy inactive." },
+    { "step": 3, "action": "Transfer the caller to the retention team before processing the removal." },
+    { "step": 4, "action": "Document the transfer and the caller's request in the policy system notes." }
+  ],
+  "state_scenario_variations": [],
+  "notes_and_cautions": [
+    {
+      "type": "Important",
+      "text": "Do not process the removal before transferring to retention. The retention team must speak with the caller first."
+    }
+  ],
+  "references": [
+    "Remove a vehicle — standard SOP",
+    "Close call — escalation or transfer required SOP"
+  ],
+  "definitions": {
+    "scheduled vehicle": "A vehicle explicitly listed on the policy declarations page and covered under the policy terms."
+  },
+  "revision_history": [
+    { "version": "1.0", "date": "January 15, 2025", "change": "Initial release.", "author": "KM Operations", "approver": "Policy Services Manager" }
+  ]
+}

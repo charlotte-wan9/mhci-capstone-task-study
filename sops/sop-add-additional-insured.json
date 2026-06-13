@@ -1,0 +1,48 @@
+{
+  "metadata": {
+    "sop_id": "SOP-END-003",
+    "version": "1.0",
+    "effective_date": "January 15, 2025",
+    "revision_date": "January 15, 2025",
+    "workflow": "Mid-term endorsement",
+    "prepared_by": "KM Operations",
+    "approved_by": "Policy Services Manager"
+  },
+  "title": "Add an additional insured — standard language",
+  "purpose": "This SOP explains how to add an additional insured to an active commercial auto policy using standard endorsement language.",
+  "scope": "Use this SOP when the caller requests to add an additional insured with standard language. Do not use this SOP if the caller requests non-standard additional insured language — escalate to Tier 3.",
+  "abbreviations": {
+    "COI": "certificate of insurance"
+  },
+  "responsibilities": {
+    "Tier 2": "Process the endorsement and issue the certificate of insurance.",
+    "Tier 3": "Review and authorize non-standard additional insured language requests."
+  },
+  "procedure": [
+    { "step": 1, "action": "Ask for the additional insured's full legal name." },
+    { "step": 2, "action": "Ask for the additional insured's mailing address." },
+    { "step": 3, "action": "Ask for the relationship between the additional insured and the named insured (for example, lender, lessor, or general contractor)." },
+    { "step": 4, "action": "Enter the additional insured information in the policy system using standard endorsement language." },
+    { "step": 5, "action": "Process the endorsement." },
+    { "step": 6, "action": "Send the certificate of insurance to both the named insured and the additional insured." },
+    { "step": 7, "action": "Follow the Close call — transaction completed SOP." }
+  ],
+  "state_scenario_variations": [],
+  "notes_and_cautions": [
+    {
+      "type": "Important",
+      "text": "If the caller requests language that differs from the standard additional insured endorsement, stop and escalate to Tier 3 before proceeding."
+    }
+  ],
+  "references": [
+    "Close call — transaction completed SOP",
+    "Close call — escalation or transfer required SOP"
+  ],
+  "definitions": {
+    "additional insured": "A person or entity, other than the named insured, covered under the policy for specified purposes.",
+    "certificate of insurance": "A document that summarizes the key terms of an insurance policy and is issued to a third party as evidence of coverage."
+  },
+  "revision_history": [
+    { "version": "1.0", "date": "January 15, 2025", "change": "Initial release.", "author": "KM Operations", "approver": "Policy Services Manager" }
+  ]
+}

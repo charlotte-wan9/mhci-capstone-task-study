@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "sop_id": "SOP-UNV-005",
+    "version": "1.0",
+    "effective_date": "January 15, 2025",
+    "revision_date": "January 15, 2025",
+    "workflow": "Universal — call closing",
+    "prepared_by": "KM Operations",
+    "approved_by": "Policy Services Manager"
+  },
+  "title": "Close call — request pending, follow-up required",
+  "purpose": "This SOP explains how to close a service call when the request cannot be completed during the call and requires follow-up.",
+  "scope": "Use this SOP when additional information or action is needed before the request can be completed. Do not use this SOP if the request was fully resolved — follow the Close call — transaction completed SOP instead.",
+  "abbreviations": {},
+  "responsibilities": {},
+  "procedure": [
+    { "step": 1, "action": "Advise the caller that the request cannot be completed on this call." },
+    { "step": 2, "action": "Explain what information or action is still needed." },
+    { "step": 3, "action": "Provide the caller with a reference number." },
+    { "step": 4, "action": "Advise the caller of the expected resolution timeline." },
+    { "step": 5, "action": "Open a pending request in the policy system." },
+    { "step": 6, "action": "Set a follow-up task with the resolution deadline in the policy system." },
+    { "step": 7, "action": "End the call." }
+  ],
+  "state_scenario_variations": [],
+  "notes_and_cautions": [],
+  "references": [
+    "Close call — transaction completed SOP",
+    "Close call — escalation or transfer required SOP"
+  ],
+  "definitions": {},
+  "revision_history": [
+    { "version": "1.0", "date": "January 15, 2025", "change": "Initial release.", "author": "KM Operations", "approver": "Policy Services Manager" }
+  ]
+}

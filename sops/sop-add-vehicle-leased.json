@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "sop_id": "SOP-VEH-005",
+    "version": "1.0",
+    "effective_date": "January 15, 2025",
+    "revision_date": "January 15, 2025",
+    "workflow": "Add or remove a vehicle",
+    "prepared_by": "KM Operations",
+    "approved_by": "Policy Services Manager"
+  },
+  "title": "Add a vehicle — leased vehicle",
+  "purpose": "This SOP explains the additional steps required when adding a leased vehicle to a commercial auto policy.",
+  "scope": "Use this SOP instead of the Add a vehicle — standard SOP when the vehicle being added is leased. Do not use this SOP for financed or owned vehicles.",
+  "abbreviations": {},
+  "responsibilities": {
+    "Tier 2": "Process the endorsement and enter the leasing company as additional insured and loss payee."
+  },
+  "procedure": [
+    { "step": 1, "action": "Ask for the leasing company's full legal name." },
+    { "step": 2, "action": "Ask for the leasing company's mailing address." },
+    { "step": 3, "action": "Enter the leasing company as an additional insured and loss payee in the policy system." },
+    { "step": 4, "action": "Confirm the entry is saved before continuing." },
+    { "step": 5, "action": "Follow the Add a vehicle — standard SOP to complete the endorsement." }
+  ],
+  "state_scenario_variations": [],
+  "notes_and_cautions": [
+    {
+      "type": "Caution",
+      "text": "Do not finalize the endorsement until the leasing company is entered as additional insured and loss payee. An incomplete entry may void lease agreement requirements."
+    }
+  ],
+  "references": [
+    "Add a vehicle — standard SOP",
+    "Collect vehicle information for addition SOP"
+  ],
+  "definitions": {
+    "additional insured": "A person or entity, other than the named insured, covered under the policy for specified purposes.",
+    "loss payee": "A party with a financial interest in the insured vehicle who is entitled to receive insurance proceeds in the event of a covered loss."
+  },
+  "revision_history": [
+    { "version": "1.0", "date": "January 15, 2025", "change": "Initial release.", "author": "KM Operations", "approver": "Policy Services Manager" }
+  ]
+}

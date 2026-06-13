@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "sop_id": "SOP-UNV-004",
+    "version": "1.0",
+    "effective_date": "January 15, 2025",
+    "revision_date": "January 15, 2025",
+    "workflow": "Universal — call closing",
+    "prepared_by": "KM Operations",
+    "approved_by": "Policy Services Manager"
+  },
+  "title": "Close call — escalation or transfer required",
+  "purpose": "This SOP explains how to close a service call when the request must be handled by another representative or department.",
+  "scope": "Use this SOP when the caller's request exceeds your authorization level or requires a different department. Do not use this SOP if the request was fully resolved — follow the Close call — transaction completed SOP instead.",
+  "abbreviations": {},
+  "responsibilities": {},
+  "procedure": [
+    { "step": 1, "action": "Advise the caller that their request requires review by another representative." },
+    { "step": 2, "action": "Provide the caller with a reference number for the request." },
+    { "step": 3, "action": "Advise the caller of the expected follow-up timeline." },
+    { "step": 4, "action": "Transfer the call or schedule a callback as appropriate." },
+    { "step": 5, "action": "Document the reason for escalation in the policy system call notes." }
+  ],
+  "state_scenario_variations": [],
+  "notes_and_cautions": [],
+  "references": [
+    "Close call — transaction completed SOP",
+    "Close call — request pending, follow-up required SOP"
+  ],
+  "definitions": {},
+  "revision_history": [
+    { "version": "1.0", "date": "January 15, 2025", "change": "Initial release.", "author": "KM Operations", "approver": "Policy Services Manager" }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "sop_id": "SOP-VEH-003",
+    "version": "1.0",
+    "effective_date": "January 15, 2025",
+    "revision_date": "January 15, 2025",
+    "workflow": "Add or remove a vehicle",
+    "prepared_by": "KM Operations",
+    "approved_by": "Policy Services Manager"
+  },
+  "title": "Add a vehicle — standard",
+  "purpose": "This SOP explains how to add a vehicle to an active commercial auto policy with a standard effective date.",
+  "scope": "Use this SOP when the caller requests a vehicle addition with an effective date of today or a future date. Do not use this SOP if the vehicle GVWR exceeds 26,000 lbs — follow the Add a vehicle — heavy vehicle SOP. Do not use this SOP if the vehicle is leased — follow the Add a vehicle — leased vehicle SOP. Do not use this SOP if the effective date is in the past — follow the Add a vehicle — retroactive effective date SOP.",
+  "abbreviations": {
+    "GVWR": "gross vehicle weight rating"
+  },
+  "responsibilities": {
+    "Tier 1": "Collect vehicle information and initiate the request. Escalate endorsement processing to Tier 2.",
+    "Tier 2": "Process the endorsement, calculate the premium adjustment, and issue updated documents."
+  },
+  "procedure": [
+    { "step": 1, "action": "Follow the Collect vehicle information for addition SOP." },
+    { "step": 2, "action": "Follow the Validate a VIN SOP." },
+    { "step": 3, "action": "Ask for the desired effective date." },
+    { "step": 4, "action": "Confirm the policy is active and has no open flags in the policy system." },
+    { "step": 5, "action": "If a flag is present, address the flag before proceeding." },
+    { "step": 6, "action": "Process the vehicle addition endorsement in the policy system." },
+    { "step": 7, "action": "Advise the caller of the premium change." },
+    { "step": 8, "action": "If payment is required before the endorsement is confirmed, collect or schedule payment." },
+    { "step": 9, "action": "Follow the Close call — transaction completed SOP." }
+  ],
+  "state_scenario_variations": [],
+  "notes_and_cautions": [
+    {
+      "type": "Caution",
+      "text": "Do not confirm coverage for a vehicle addition until the endorsement is fully processed and a confirmation number has been generated."
+    }
+  ],
+  "references": [
+    "Collect vehicle information for addition SOP",
+    "Validate a VIN SOP",
+    "Add a vehicle — retroactive effective date SOP",
+    "Add a vehicle — leased vehicle SOP",
+    "Add a vehicle — heavy vehicle SOP",
+    "Close call — transaction completed SOP"
+  ],
+  "definitions": {
+    "endorsement": "A written amendment to an insurance policy that modifies the original terms, conditions, or coverage."
+  },
+  "revision_history": [
+    { "version": "1.0", "date": "January 15, 2025", "change": "Initial release.", "author": "KM Operations", "approver": "Policy Services Manager" }
+  ]
+}

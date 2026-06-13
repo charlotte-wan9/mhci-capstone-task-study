@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "sop_id": "SOP-BIL-001",
+    "version": "1.0",
+    "effective_date": "January 15, 2025",
+    "revision_date": "January 15, 2025",
+    "workflow": "Billing inquiry",
+    "prepared_by": "KM Operations",
+    "approved_by": "Policy Services Manager"
+  },
+  "title": "Respond to a billing inquiry",
+  "purpose": "This SOP explains how to look up and explain a billing charge or account balance to a caller who has a question about their bill.",
+  "scope": "Use this SOP when a caller asks about a specific charge, their current balance, or an upcoming payment. Do not use this SOP if the caller believes a charge is incorrect — escalate to Tier 2 for investigation.",
+  "abbreviations": {},
+  "responsibilities": {
+    "Tier 1": "Pull billing history and explain charges to the caller."
+  },
+  "procedure": [
+    { "step": 1, "action": "Ask the caller which charge or balance they have a question about." },
+    { "step": 2, "action": "Pull the billing history in the policy system." },
+    { "step": 3, "action": "Identify the charge or balance the caller is asking about." },
+    { "step": 4, "action": "Explain the charge, including the date, amount, and reason it was applied." },
+    { "step": 5, "action": "Ask if the caller has any additional billing questions." },
+    { "step": 6, "action": "If the caller believes the charge is incorrect, escalate to Tier 2." },
+    { "step": 7, "action": "Follow the Close call — transaction completed SOP." }
+  ],
+  "state_scenario_variations": [],
+  "notes_and_cautions": [
+    {
+      "type": "Note",
+      "text": "The billing system and the policy system may show different balances for up to 24 hours after a payment is applied. If balances differ, advise the caller of the expected sync time."
+    }
+  ],
+  "references": [
+    "Close call — transaction completed SOP",
+    "Close call — escalation or transfer required SOP"
+  ],
+  "definitions": {},
+  "revision_history": [
+    { "version": "1.0", "date": "January 15, 2025", "change": "Initial release.", "author": "KM Operations", "approver": "Policy Services Manager" }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "sop_id": "SOP-UNV-001",
+    "version": "1.0",
+    "effective_date": "January 15, 2025",
+    "revision_date": "January 15, 2025",
+    "workflow": "Universal — caller verification",
+    "prepared_by": "KM Operations",
+    "approved_by": "Policy Services Manager"
+  },
+  "title": "Verify caller identity — named insured",
+  "purpose": "This SOP explains how to verify the identity of a caller who is the named insured before accessing or changing policy information.",
+  "scope": "Use this SOP at the start of any service call where the caller identifies as the named insured. Do not use this SOP if the caller identifies as an authorized contact — follow the Verify caller identity — authorized contact SOP instead.",
+  "abbreviations": {},
+  "responsibilities": {},
+  "procedure": [
+    { "step": 1, "action": "Ask for the named insured's full legal business name." },
+    { "step": 2, "action": "Ask for the policy number." },
+    { "step": 3, "action": "Ask for the last four digits of the business tax ID." },
+    { "step": 4, "action": "If all three match the policy record, proceed with the call." },
+    { "step": 5, "action": "If fewer than three match, repeat the verification request once." },
+    { "step": 6, "action": "If verification fails after two attempts, advise the caller to submit a request through the insured portal." },
+    { "step": 7, "action": "End the call." }
+  ],
+  "state_scenario_variations": [],
+  "notes_and_cautions": [
+    {
+      "type": "Caution",
+      "text": "Do not access or discuss any policy information before verification is complete."
+    }
+  ],
+  "references": [
+    "Verify caller identity — authorized contact SOP"
+  ],
+  "definitions": {
+    "named insured": "The business entity listed on the policy declarations page as the primary insured party."
+  },
+  "revision_history": [
+    { "version": "1.0", "date": "January 15, 2025", "change": "Initial release.", "author": "KM Operations", "approver": "Policy Services Manager" }
+  ]
+}

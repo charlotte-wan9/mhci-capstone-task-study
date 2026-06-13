@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "sop_id": "SOP-VEH-002",
+    "version": "1.0",
+    "effective_date": "January 15, 2025",
+    "revision_date": "January 15, 2025",
+    "workflow": "Add or remove a vehicle",
+    "prepared_by": "KM Operations",
+    "approved_by": "Policy Services Manager"
+  },
+  "title": "Validate a VIN",
+  "purpose": "This SOP explains how to validate a vehicle identification number (VIN) in the policy system before processing a vehicle addition.",
+  "scope": "Use this SOP after collecting vehicle information and before processing a vehicle addition. Do not skip VIN validation for any vehicle addition.",
+  "abbreviations": {
+    "VIN": "vehicle identification number"
+  },
+  "responsibilities": {},
+  "procedure": [
+    { "step": 1, "action": "Enter the VIN in the policy system." },
+    { "step": 2, "action": "Review the year, make, and model returned by the system." },
+    { "step": 3, "action": "If the decoded information matches what the caller provided, proceed with the vehicle addition." },
+    { "step": 4, "action": "If the decoded information does not match, read the decoded information back to the caller." },
+    { "step": 5, "action": "Ask the caller to confirm which information is correct." },
+    { "step": 6, "action": "If the VIN cannot be decoded, advise the caller to provide the vehicle title or registration." },
+    { "step": 7, "action": "If the caller cannot provide the title or registration on this call, follow the Close call — request pending, follow-up required SOP." }
+  ],
+  "state_scenario_variations": [],
+  "notes_and_cautions": [],
+  "references": [
+    "Collect vehicle information for addition SOP",
+    "Close call — request pending, follow-up required SOP"
+  ],
+  "definitions": {
+    "VIN": "A 17-character code that uniquely identifies a vehicle."
+  },
+  "revision_history": [
+    { "version": "1.0", "date": "January 15, 2025", "change": "Initial release.", "author": "KM Operations", "approver": "Policy Services Manager" }
+  ]
+}

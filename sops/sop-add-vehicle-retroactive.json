@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "sop_id": "SOP-VEH-004",
+    "version": "1.0",
+    "effective_date": "January 15, 2025",
+    "revision_date": "January 15, 2025",
+    "workflow": "Add or remove a vehicle",
+    "prepared_by": "KM Operations",
+    "approved_by": "Policy Services Manager"
+  },
+  "title": "Add a vehicle — retroactive effective date",
+  "purpose": "This SOP explains how to handle a vehicle addition request where the caller asks for an effective date that is in the past.",
+  "scope": "Use this SOP only when the caller requests an effective date earlier than today. Do not use this SOP for standard effective dates — follow the Add a vehicle — standard SOP instead.",
+  "abbreviations": {},
+  "responsibilities": {
+    "Tier 2": "Approve retroactive effective dates within 30 days of today.",
+    "Tier 3": "Approve retroactive effective dates more than 30 days before today."
+  },
+  "procedure": [
+    { "step": 1, "action": "Ask the caller for the reason the retroactive date is needed." },
+    { "step": 2, "action": "Document the reason in the policy system notes." },
+    { "step": 3, "action": "If the retroactive date is within 30 days of today, proceed with the endorsement at Tier 2." },
+    { "step": 4, "action": "If the retroactive date is more than 30 days before today, follow the Close call — escalation or transfer required SOP to transfer to Tier 3." }
+  ],
+  "state_scenario_variations": [],
+  "notes_and_cautions": [
+    {
+      "type": "Important",
+      "text": "Always document the caller's stated reason for the retroactive date before proceeding or escalating."
+    }
+  ],
+  "references": [
+    "Add a vehicle — standard SOP",
+    "Close call — escalation or transfer required SOP"
+  ],
+  "definitions": {
+    "retroactive effective date": "An endorsement effective date that is earlier than today's processing date."
+  },
+  "revision_history": [
+    { "version": "1.0", "date": "January 15, 2025", "change": "Initial release.", "author": "KM Operations", "approver": "Policy Services Manager" }
+  ]
+}

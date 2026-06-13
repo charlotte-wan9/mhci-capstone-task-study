@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "sop_id": "SOP-UNV-002",
+    "version": "1.0",
+    "effective_date": "January 15, 2025",
+    "revision_date": "January 15, 2025",
+    "workflow": "Universal — caller verification",
+    "prepared_by": "KM Operations",
+    "approved_by": "Policy Services Manager"
+  },
+  "title": "Verify caller identity — authorized contact",
+  "purpose": "This SOP explains how to verify the identity of a caller who is not the named insured but claims to be an authorized contact on the policy.",
+  "scope": "Use this SOP when the caller identifies as someone other than the named insured. Do not use this SOP if the caller identifies as the named insured — follow the Verify caller identity — named insured SOP instead.",
+  "abbreviations": {},
+  "responsibilities": {},
+  "procedure": [
+    { "step": 1, "action": "Ask for the caller's full name." },
+    { "step": 2, "action": "Ask for the policy number." },
+    { "step": 3, "action": "Check the authorized contacts list in the policy system." },
+    { "step": 4, "action": "If the caller's name appears on the list, proceed with the call." },
+    { "step": 5, "action": "If the caller's name does not appear on the list, advise them they are not authorized to make changes on this policy." },
+    { "step": 6, "action": "If the named insured is available on the call, offer to add the caller as an authorized contact." },
+    { "step": 7, "action": "If the named insured is not available, direct the caller to submit a written request through the insured portal." },
+    { "step": 8, "action": "End the call." }
+  ],
+  "state_scenario_variations": [],
+  "notes_and_cautions": [
+    {
+      "type": "Caution",
+      "text": "Do not access or discuss policy information before confirming the caller appears on the authorized contacts list."
+    }
+  ],
+  "references": [
+    "Verify caller identity — named insured SOP"
+  ],
+  "definitions": {
+    "authorized contact": "A person explicitly listed on the policy as permitted to make service requests on behalf of the named insured."
+  },
+  "revision_history": [
+    { "version": "1.0", "date": "January 15, 2025", "change": "Initial release.", "author": "KM Operations", "approver": "Policy Services Manager" }
+  ]
+}

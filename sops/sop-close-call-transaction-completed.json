@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "sop_id": "SOP-UNV-003",
+    "version": "1.0",
+    "effective_date": "January 15, 2025",
+    "revision_date": "January 15, 2025",
+    "workflow": "Universal — call closing",
+    "prepared_by": "KM Operations",
+    "approved_by": "Policy Services Manager"
+  },
+  "title": "Close call — transaction completed",
+  "purpose": "This SOP explains how to close a service call after a policy change or information request has been completed.",
+  "scope": "Use this SOP at the end of any call where the request was fully resolved. Do not use this SOP if the request requires escalation or remains pending — follow the appropriate Close call SOP instead.",
+  "abbreviations": {},
+  "responsibilities": {},
+  "procedure": [
+    { "step": 1, "action": "Confirm the completed action with the caller by reading back the relevant details." },
+    { "step": 2, "action": "Provide the confirmation number from the policy system." },
+    { "step": 3, "action": "Advise the caller that any updated documents will be sent to the email address on file." },
+    { "step": 4, "action": "Ask if the caller has any additional questions." },
+    { "step": 5, "action": "Document the completed transaction in the policy system call notes." },
+    { "step": 6, "action": "Thank the caller and end the call." }
+  ],
+  "state_scenario_variations": [],
+  "notes_and_cautions": [],
+  "references": [
+    "Close call — escalation or transfer required SOP",
+    "Close call — request pending, follow-up required SOP"
+  ],
+  "definitions": {},
+  "revision_history": [
+    { "version": "1.0", "date": "January 15, 2025", "change": "Initial release.", "author": "KM Operations", "approver": "Policy Services Manager" }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "sop_id": "SOP-END-002",
+    "version": "1.0",
+    "effective_date": "January 15, 2025",
+    "revision_date": "January 15, 2025",
+    "workflow": "Mid-term endorsement",
+    "prepared_by": "KM Operations",
+    "approved_by": "Policy Services Manager"
+  },
+  "title": "Remove a driver",
+  "purpose": "This SOP explains how to remove a driver from an active commercial auto policy.",
+  "scope": "Use this SOP when the caller requests to remove a driver from the policy. Do not use this SOP for driver additions — follow the Add a driver SOP instead.",
+  "abbreviations": {},
+  "responsibilities": {
+    "Tier 1": "Confirm driver details and initiate the request. Escalate endorsement processing to Tier 2.",
+    "Tier 2": "Process the endorsement and advise the caller of any premium change."
+  },
+  "procedure": [
+    { "step": 1, "action": "Ask which driver the caller wants to remove." },
+    { "step": 2, "action": "Confirm the driver's full name against the policy record." },
+    { "step": 3, "action": "Ask for the desired effective date." },
+    { "step": 4, "action": "Process the driver removal endorsement in the policy system." },
+    { "step": 5, "action": "Advise the caller of any premium change." },
+    { "step": 6, "action": "Follow the Close call — transaction completed SOP." }
+  ],
+  "state_scenario_variations": [],
+  "notes_and_cautions": [],
+  "references": [
+    "Add a driver SOP",
+    "Close call — transaction completed SOP"
+  ],
+  "definitions": {},
+  "revision_history": [
+    { "version": "1.0", "date": "January 15, 2025", "change": "Initial release.", "author": "KM Operations", "approver": "Policy Services Manager" }
+  ]
+}
