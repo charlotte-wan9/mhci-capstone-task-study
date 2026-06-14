@@ -38,7 +38,9 @@ export const SOPS = {
       { step: 1, text: "Ask for the named insured's full legal business name." },
       { step: 2, text: "Ask for the policy number." },
       { step: 3, text: "Ask for the last four digits of the business tax ID." },
-      { step: 4, text: "If all three match the policy record, proceed with the call." },
+      { step: 4, text: "If all three match the policy record, proceed with the call.", navButtons: [
+        { type: 'next-task', label: 'Next Task' }
+      ]},
       { step: 5, text: "If fewer than three match, repeat the verification request once." },
       { step: 6, text: "If verification fails after two attempts, advise the caller to submit a request through the insured portal." },
       { step: 7, text: "End the call." }
@@ -61,7 +63,9 @@ export const SOPS = {
       { step: 1, text: "Ask for the caller's full name." },
       { step: 2, text: "Ask for the policy number." },
       { step: 3, text: "Check the authorized contacts list in the policy system." },
-      { step: 4, text: "If the caller's name appears on the list, proceed with the call." },
+      { step: 4, text: "If the caller's name appears on the list, proceed with the call.", navButtons: [
+        { type: 'next-task', label: 'Next Task' }
+      ]},
       { step: 5, text: "If the caller's name does not appear on the list, advise them they are not authorized to make changes on this policy." },
       { step: 6, text: "If the named insured is available on the call, offer to add the caller as an authorized contact." },
       { step: 7, text: "If the named insured is not available, direct the caller to submit a written request through the insured portal." },
@@ -84,11 +88,11 @@ export const SOPS = {
     procedure: [
       { step: 1, text: "Ask for the vehicle identification number (VIN)." },
       { step: 2, text: "Ask for the vehicle year, make, and model." },
-      { step: 3, text: "Ask for the body type (for example, cargo van, pickup truck, or tractor)." },
-      { step: 4, text: "Ask for the gross vehicle weight rating (GVWR) in pounds." },
-      { step: 5, text: "Ask for the primary use of the vehicle." },
-      { step: 6, text: "Ask whether the garaging address differs from the policy address." },
-      { step: 7, text: "If the garaging address differs, collect the full garaging address." },
+      { step: 3, text: "Ask whether the garaging address differs from the policy address." },
+      { step: 4, text: "If the garaging address differs, collect the full garaging address." },
+      { step: 5, text: "Ask for the body type (for example, cargo van, pickup truck, or tractor)." },
+      { step: 6, text: "Ask for the gross vehicle weight rating (GVWR) in pounds." },
+      { step: 7, text: "Ask for the primary use of the vehicle." },
       { step: 8, text: "Ask whether the vehicle is financed or leased." },
       { step: 9, text: "If the vehicle is financed or leased, ask for the lienholder's full legal name and mailing address." },
       { step: 10, text: "Record all information in the policy system.", navButtons: [

@@ -43,6 +43,8 @@
       --neutral-500: #a6a6a6;
       --neutral-700: #707070;
       --neutral-900: #2d2d2d;
+      --success-300: #bdefe6;
+      --success-900: #067462;
       --black: #000000;
       --white: #ffffff;
       --radius-md: 8px;
@@ -184,10 +186,14 @@
 
     .sidebar-section.active-section {
       flex: 2;
-      border-top: 2px dashed var(--neutral-300);
       border-bottom: 2px dashed var(--neutral-300);
       border-right: 2px solid var(--neutral-300);
       padding-bottom: 32px;
+    }
+
+    /* Automated mode hides the Suggestions section; Tasks fills the sidebar */
+    body.mode-automated .sidebar-section.suggestions-section {
+      display: none;
     }
 
     .section-header {
@@ -247,105 +253,106 @@
       opacity: 0.4;
     }
 
-    .task-group.drag-over .task-card {
+    .task-group.drag-over .card.task-card {
       outline: 2px dashed var(--neutral-700);
     }
 
-    .task-row {
+    /* ── Shared card base (task + sop) ── */
+    .card {
+      height: 48px;
+      border-radius: var(--radius-md);
+      padding: 0 20px;
       display: flex;
       align-items: center;
       gap: 12px;
-    }
-
-    .task-bullet {
-      width: 24px;
-      height: 24px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .task-bullet-num {
-      font-size: var(--font-xs);
-      font-weight: 700;
-      letter-spacing: 2.4px;
-      text-transform: uppercase;
-      color: var(--black);
-    }
-
-    .drag-handle {
-      display: none;
-      cursor: grab;
-      color: var(--neutral-700);
-      font-size: 20px !important;
-    }
-
-    .task-group:hover .drag-handle {
-      display: inline-flex;
-    }
-
-    .task-group:hover .task-bullet-num {
-      display: none;
-    }
-
-    .task-item {
-      flex: 1;
-      height: 48px;
-      border-radius: var(--radius-md);
-      padding: 0 16px 0 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       overflow: hidden;
     }
 
-    .task-item.style-filled {
-      background: var(--neutral-300);
-      cursor: pointer;
-    }
-
-    .task-item.style-outlined {
-      background: transparent;
-      border: 2px solid var(--neutral-900);
-    }
-
-    .task-item.style-active {
-      background: var(--neutral-300);
-      border: 2px solid var(--neutral-900);
-    }
-
-    .task-item.style-dashed {
-      background: transparent;
-      border: 2px dashed var(--neutral-300);
-      pointer-events: none;
-    }
-
-    .task-item.sop-link {
-      cursor: pointer;
-    }
-
-    .task-item-label {
+    .card .card-label {
+      flex: 1;
       font-size: var(--font-sm);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .task-item.style-filled .task-item-label { font-weight: 500; color: var(--black); }
-    .task-item.style-outlined .task-item-label { font-weight: 400; color: var(--black); }
-    .task-item.style-active .task-item-label { font-weight: 400; color: var(--black); }
-    .task-item.style-dashed .task-item-label { font-weight: 400; color: var(--neutral-700); }
-
-    /* Pending section plus icons */
-    .pending-bullet {
-      width: 24px;
-      height: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--black);
+    .card .card-icon {
+      font-size: 24px;
+      flex-shrink: 0;
     }
+
+    .card .card-check { cursor: pointer; }
+    .card .card-close { cursor: pointer; }
+    .card .card-restore { cursor: pointer; }
+
+    /* ── Task cards (full width) ── */
+    .task-card {
+      background: var(--neutral-300);
+      cursor: grab;
+    }
+    .task-card .card-label { font-weight: 500; color: var(--black); }
+    .task-card .card-check,
+    .task-card .card-close,
+    .task-card .card-restore { color: var(--neutral-900); }
+
+    .task-card.is-completed {
+      background: var(--success-300);
+      cursor: default;
+    }
+    .task-card.is-completed .card-label,
+    .task-card.is-completed .card-check { color: var(--success-900); }
+
+    .task-card.is-suggestion {
+      cursor: pointer;
+    }
+    .task-card.is-suggestion .card-add { color: var(--neutral-900); }
+
+    .task-card.is-dismissed {
+      background: rgba(204, 204, 204, 0.5);
+      cursor: default;
+    }
+    .task-card.is-dismissed .card-label {
+      color: var(--black);
+      opacity: 0.5;
+      text-decoration: line-through;
+    }
+    .task-card.is-dismissed .card-check { color: var(--neutral-500); }
+
+    /* ── SOP cards (narrower, right-aligned → indented hierarchy) ── */
+    .sop-card {
+      width: calc(100% - 48px);
+      margin-left: auto;
+      background: transparent;
+      border: 2px solid var(--neutral-300);
+    }
+    .sop-card .card-label { font-weight: 400; color: var(--black); }
+    .sop-card .card-check,
+    .sop-card .card-trailing { color: var(--neutral-900); }
+
+    .sop-card.is-current {
+      border-color: var(--neutral-900);
+      cursor: pointer;
+    }
+
+    .sop-card.is-established {
+      cursor: pointer;
+    }
+
+    .sop-card.is-unestablished {
+      border-style: dashed;
+    }
+    .sop-card.is-unestablished .card-label,
+    .sop-card.is-unestablished .card-check,
+    .sop-card.is-unestablished .card-trailing { color: var(--neutral-700); }
+    .sop-card.is-unestablished .card-check { cursor: default; }
+
+    .sop-card.is-completed {
+      border-color: var(--success-900);
+      cursor: pointer;
+    }
+    .sop-card.is-completed .card-label,
+    .sop-card.is-completed .card-check,
+    .sop-card.is-completed .card-trailing { color: var(--success-900); }
 
     /* ── Main content area ── */
     .main-content {
@@ -544,51 +551,10 @@
       line-height: 1.5;
     }
 
-    /* ── Task action modal ── */
-    .task-modal {
-      position: fixed;
-      background: var(--white);
-      border: 2px solid var(--neutral-300);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      z-index: 1000;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
-      min-width: 220px;
-    }
-
     .modal-overlay {
       position: fixed;
       inset: 0;
       z-index: 999;
-    }
-
-    .modal-btn {
-      display: flex;
-      align-items: center;
-      height: 40px;
-      padding: 0 16px;
-      border-radius: var(--radius-md);
-      font-family: '96Sans', system-ui, sans-serif;
-      font-size: var(--font-sm);
-      font-weight: 500;
-      cursor: pointer;
-      border: none;
-      width: 100%;
-      text-align: left;
-    }
-
-    .modal-btn.outlined {
-      background: transparent;
-      border: 2px solid var(--neutral-900);
-      color: var(--black);
-    }
-
-    .modal-btn.filled {
-      background: var(--neutral-900);
-      color: var(--white);
     }
 
     /* ── Add task modal ── */
@@ -694,31 +660,6 @@
       box-shadow: 0 1px 2px rgba(0,0,0,0.08);
     }
 
-    /* ── Scratched task (in place) ── */
-    .task-group.scratched .task-item-label {
-      text-decoration: line-through;
-      color: var(--neutral-500);
-    }
-
-    .task-group.scratched .task-bullet-num,
-    .task-group.scratched .material-symbols-outlined {
-      color: var(--neutral-500) !important;
-    }
-
-    .task-group.scratched .task-item {
-      border-color: var(--neutral-300);
-      opacity: 0.6;
-      pointer-events: none;
-    }
-
-    /* SOP slots under a scratched task are not navigable, but the card stays clickable to Restore */
-    .task-group.scratched .task-item.task-card {
-      border: 2px dashed var(--neutral-300);
-      background: transparent;
-      pointer-events: auto;
-      cursor: pointer;
-    }
-
     /* ── Flash highlight for freshly surfaced tasks ── */
     @keyframes flash-surface {
       0%   { background: var(--neutral-300); }
@@ -765,6 +706,35 @@
     }
 
     .trigger-btn:disabled .material-symbols-outlined { color: var(--neutral-700); }
+
+    /* ── Error toast ── */
+    .toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 480px;
+      padding: 14px 20px;
+      background: var(--neutral-900);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      font-size: var(--font-sm);
+      font-weight: 500;
+      line-height: 1.4;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+      z-index: 2000;
+      animation: toast-in 0.18s ease-out;
+    }
+
+    .toast .material-symbols-outlined { color: var(--white); font-size: 20px; }
+
+    @keyframes toast-in {
+      from { opacity: 0; transform: translate(-50%, -8px); }
+      to   { opacity: 1; transform: translate(-50%, 0); }
+    }
   </style>
 </head>
 <body>
@@ -795,20 +765,10 @@
     <!-- Left sidebar -->
     <aside class="sidebar">
 
-      <!-- Completed section -->
-      <div class="sidebar-section">
-        <div class="section-header">
-          <p class="section-label">Completed</p>
-        </div>
-        <div id="completed-list">
-          <p class="section-empty">No Completed Task Yet</p>
-        </div>
-      </div>
-
-      <!-- Active section -->
+      <!-- Tasks section -->
       <div class="sidebar-section active-section">
         <div class="section-header">
-          <p class="section-label">Active</p>
+          <p class="section-label">Tasks</p>
           <button class="add-task-btn" id="add-task-btn">
             <span class="material-symbols-outlined">add</span>
           </button>
@@ -816,10 +776,10 @@
         <div class="task-list" id="active-task-list"></div>
       </div>
 
-      <!-- Pending section -->
-      <div class="sidebar-section">
+      <!-- Suggestions section -->
+      <div class="sidebar-section suggestions-section">
         <div class="section-header">
-          <p class="section-label">Pending</p>
+          <p class="section-label">Suggestions</p>
         </div>
         <div class="task-list" id="pending-list"></div>
       </div>
@@ -833,8 +793,8 @@
 
   <!-- Assistant scripted trigger (the AI "listening" to the call) -->
   <button class="trigger-btn" id="trigger-btn" style="display:none;">
-    <span class="trigger-label">Next</span>
-    <span class="material-symbols-outlined trigger-arrow">arrow_forward</span>
+    <span class="material-symbols-outlined trigger-icon">wand_stars</span>
+    <span class="trigger-label">Trigger</span>
   </button>
 
   <script type="module" src="app.js"></script>
