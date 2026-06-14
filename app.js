@@ -10,10 +10,12 @@ const state = {
   currentSopId: 'identify-caller',
   completedSteps: {},
   mode: 'ambient', // 'ambient' | 'automated'
-  scratched: new Set(), // taskIds the assistant (or specialist) has scratched
+  scratched: new Set(), // taskIds dismissed (in place, can be restored)
+  completedTasks: new Set(), // taskIds marked complete (in place, green)
+  completedSops: new Set(), // sopIds marked complete (in place, green)
+  taskCascadedSops: {}, // taskId -> sopIds completed *by* completing the task
   _flashTaskIds: [],
   sections: {
-    completed: [],
     active: [
       { taskId: 'security-verification', sopSequence: freshSopSequence('security-verification') }
     ],
@@ -33,6 +35,17 @@ function esc(str) {
 
 function closeModals() {
   document.querySelectorAll('.task-modal, .add-task-modal, .modal-overlay').forEach(el => el.remove());
+}
+
+let toastTimer = null;
+function showToast(message) {
+  document.querySelectorAll('.toast').forEach(el => el.remove());
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `<span class="material-symbols-outlined">error</span><span>${esc(message)}</span>`;
+  document.body.appendChild(toast);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.remove(), 3500);
 }
 
 function getBreadcrumbTask(sopId) {
@@ -98,6 +111,11 @@ function renderSOP(sopId) {
             <span class="material-symbols-outlined">call_end</span>
             <span class="btn-label">${esc(btn.label)}</span>
           </div>`;
+        } else if (btn.type === 'next-task') {
+          html += `<div class="action-btn nav-btn next-task-btn">
+            <span class="btn-label">${esc(btn.label)}</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </div>`;
         }
       }
       html += `</div></div>`;
@@ -138,11 +156,10 @@ function updateBreadcrumb(sopId) {
 // ── Sidebar Rendering ──────────────────────────────────────────────────────
 
 function renderSidebar() {
-  renderCompletedSection();
   renderActiveSection();
   renderPendingSection();
 
-  // One-shot flash highlight for freshly surfaced tasks (active + pending)
+  // One-shot flash highlight for freshly surfaced tasks (tasks + suggestions)
   if (state._flashTaskIds.length) {
     document.querySelectorAll('.flash').forEach(el => {
       el.addEventListener('animationend', () => el.classList.remove('flash'), { once: true });
@@ -151,27 +168,80 @@ function renderSidebar() {
   }
 }
 
-function renderCompletedSection() {
-  const container = document.getElementById('completed-list');
-  if (state.sections.completed.length === 0) {
-    container.innerHTML = `<p class="section-empty">No Completed Task Yet</p>`;
-    return;
-  }
-  let html = '<div class="task-list">';
-  for (const task of state.sections.completed) {
-    const group = TASK_GROUPS[task.taskId];
-    html += `<div class="task-row">
-      <div class="task-bullet">
-        <span class="material-symbols-outlined" style="color:var(--neutral-500);font-size:20px;">check_circle</span>
-      </div>
-      <div class="task-item style-outlined" style="opacity:0.6;">
-        <span class="task-item-label">${esc(group.title)}</span>
-        <span class="material-symbols-outlined" style="color:var(--neutral-700);font-size:20px;">assignment_late</span>
-      </div>
+// ── Card markup ──────────────────────────────────────────────────────────────
+
+// A task card. `section` is 'active' (Tasks) or 'suggestion' (Suggestions).
+function taskCardHtml(taskId, section) {
+  const group = TASK_GROUPS[taskId];
+
+  // Suggestions are accepted via a leading "add" icon — no checkbox, no
+  // trailing icon. Clicking anywhere on the card promotes it into Tasks.
+  if (section === 'suggestion') {
+    return `<div class="card task-card is-suggestion" data-task-id="${taskId}">
+      <span class="material-symbols-outlined card-icon card-add">add</span>
+      <span class="card-label">${esc(group.title)}</span>
     </div>`;
   }
-  html += '</div>';
-  container.innerHTML = html;
+
+  const dismissed = state.scratched.has(taskId);
+  const completed = state.completedTasks.has(taskId);
+
+  let cls = 'card task-card';
+  let check = 'check_box_outline_blank';
+  let trailing = '';
+
+  if (dismissed) {
+    cls += ' is-dismissed';
+    trailing = `<span class="material-symbols-outlined card-icon card-restore" data-restore-task-id="${taskId}">restart_alt</span>`;
+  } else if (completed) {
+    cls += ' is-completed';
+    check = 'check_box';
+  } else {
+    trailing = `<span class="material-symbols-outlined card-icon card-close" data-close-task-id="${taskId}">close</span>`;
+  }
+
+  return `<div class="${cls}" data-task-id="${taskId}" data-section="${section}">
+    <span class="material-symbols-outlined card-icon card-check" data-check-task-id="${taskId}" data-section="${section}">${check}</span>
+    <span class="card-label">${esc(group.title)}</span>
+    ${trailing}
+  </div>`;
+}
+
+// A SOP card (rendered only under non-dismissed Tasks).
+function sopCardHtml(slot) {
+  if (!slot.established) {
+    return `<div class="card sop-card is-unestablished">
+      <span class="material-symbols-outlined card-icon card-check">check_box_outline_blank</span>
+      <span class="card-label">${esc(slot.label)}</span>
+      <span class="material-symbols-outlined card-icon card-trailing">chevron_forward</span>
+    </div>`;
+  }
+
+  const sopId = slot.sopId;
+  const sopTitle = SOPS[sopId] ? SOPS[sopId].title : sopId;
+  const completed = state.completedSops.has(sopId);
+  const isCurrent = sopId === state.currentSopId;
+
+  let cls = 'card sop-card';
+  let check = 'check_box_outline_blank';
+  let trailing = 'chevron_forward';
+
+  if (completed) {
+    cls += ' is-completed';
+    check = 'check_box';
+    if (isCurrent) trailing = 'distance';
+  } else if (isCurrent) {
+    cls += ' is-current';
+    trailing = 'distance';
+  } else {
+    cls += ' is-established';
+  }
+
+  return `<div class="${cls}" data-sop-id="${sopId}">
+    <span class="material-symbols-outlined card-icon card-check sop-check" data-check-sop-id="${sopId}">${check}</span>
+    <span class="card-label">${esc(sopTitle)}</span>
+    <span class="material-symbols-outlined card-icon card-trailing">${trailing}</span>
+  </div>`;
 }
 
 function renderActiveSection() {
@@ -179,44 +249,16 @@ function renderActiveSection() {
   let html = '';
 
   state.sections.active.forEach((activeTask, idx) => {
-    const group = TASK_GROUPS[activeTask.taskId];
-    const scratchedClass = state.scratched.has(activeTask.taskId) ? ' scratched' : '';
-    const flashClass = state._flashTaskIds.includes(activeTask.taskId) ? ' flash' : '';
-    html += `<div class="task-group${scratchedClass}${flashClass}" draggable="true" data-idx="${idx}" data-task-id="${activeTask.taskId}">`;
+    const taskId = activeTask.taskId;
+    const dismissed = state.scratched.has(taskId);
+    const flashClass = state._flashTaskIds.includes(taskId) ? ' flash' : '';
+    html += `<div class="task-group${flashClass}" draggable="true" data-idx="${idx}" data-task-id="${taskId}">`;
+    html += taskCardHtml(taskId, 'active');
 
-    // Task card
-    html += `<div class="task-row task-card-row">
-      <div class="task-bullet">
-        <span class="drag-handle material-symbols-outlined">drag_indicator</span>
-        <span class="task-bullet-num">${idx + 1}</span>
-      </div>
-      <div class="task-item style-outlined task-card" data-task-id="${activeTask.taskId}">
-        <span class="task-item-label">${esc(group.title)}</span>
-        <span class="material-symbols-outlined" style="color:var(--neutral-700);font-size:20px;">assignment_late</span>
-      </div>
-    </div>`;
-
-    // SOP slots
-    for (const slot of activeTask.sopSequence) {
-      if (slot.established) {
-        const isActive = slot.sopId === state.currentSopId;
-        const styleClass = isActive ? 'style-active' : 'style-outlined sop-link';
-        const sopTitle = SOPS[slot.sopId] ? SOPS[slot.sopId].title : slot.sopId;
-        html += `<div class="task-row">
-          <div class="task-bullet"></div>
-          <div class="task-item ${styleClass}" ${!isActive ? `data-sop-id="${slot.sopId}"` : ''}>
-            <span class="task-item-label">${esc(sopTitle)}</span>
-            <span class="material-symbols-outlined" style="${isActive ? '' : 'color:var(--neutral-700);'}font-size:20px;">article</span>
-          </div>
-        </div>`;
-      } else {
-        html += `<div class="task-row">
-          <div class="task-bullet"></div>
-          <div class="task-item style-dashed">
-            <span class="task-item-label">${esc(slot.label)}</span>
-            <span class="material-symbols-outlined" style="color:var(--neutral-700);font-size:20px;">article</span>
-          </div>
-        </div>`;
+    // Dismissed tasks hide their SOPs entirely.
+    if (!dismissed) {
+      for (const slot of activeTask.sopSequence) {
+        html += sopCardHtml(slot);
       }
     }
 
@@ -230,28 +272,13 @@ function renderActiveSection() {
 function renderPendingSection() {
   const container = document.getElementById('pending-list');
   if (state.sections.pending.length === 0) {
-    container.innerHTML = `<p class="section-empty" style="padding:40px 0;">No Pending Tasks</p>`;
+    container.innerHTML = `<p class="section-empty" style="padding:40px 0;">No Suggestions</p>`;
     return;
   }
   let html = '';
   for (const taskId of state.sections.pending) {
-    const group = TASK_GROUPS[taskId];
-    const isScratched = state.scratched.has(taskId);
     const flashClass = state._flashTaskIds.includes(taskId) ? ' flash' : '';
-    const wrapClass = isScratched ? ' scratched' : '';
-    html += `<div class="task-group${wrapClass}" data-task-id="${taskId}">
-      <div class="task-row">
-      <div class="pending-bullet">
-        ${isScratched
-          ? `<span class="material-symbols-outlined" style="font-size:20px;color:var(--neutral-500);">block</span>`
-          : `<span class="material-symbols-outlined add-pending-btn" data-add-task-id="${taskId}" style="font-size:20px;cursor:pointer;">add</span>`}
-      </div>
-      <div class="task-item style-outlined${flashClass} task-card" data-task-id="${taskId}">
-        <span class="task-item-label">${esc(group.title)}</span>
-        <span class="material-symbols-outlined" style="color:var(--neutral-700);font-size:20px;">assignment_late</span>
-      </div>
-      </div>
-    </div>`;
+    html += `<div class="task-group${flashClass}" data-task-id="${taskId}">${taskCardHtml(taskId, 'suggestion')}</div>`;
   }
   container.innerHTML = html;
 }
@@ -321,18 +348,50 @@ function rerenderSteps(sopId) {
 
 // ── Task Management ────────────────────────────────────────────────────────
 
-function completeTask(taskId) {
-  const idx = state.sections.active.findIndex(t => t.taskId === taskId);
-  if (idx === -1) return;
-  const [task] = state.sections.active.splice(idx, 1);
-  state.sections.completed.push({ taskId: task.taskId });
+// Completing a task marks it in place (green) — it is no longer moved to a
+// separate Completed section. Checking again un-completes it.
+function toggleTaskComplete(taskId) {
+  if (state.completedTasks.has(taskId)) {
+    state.completedTasks.delete(taskId);
+    // Un-complete only the SOPs that completing this task had completed — SOPs
+    // the user had already checked individually stay checked.
+    (state.taskCascadedSops[taskId] || []).forEach(sopId => state.completedSops.delete(sopId));
+    delete state.taskCascadedSops[taskId];
+    renderSidebar();
+    return;
+  }
 
-  // If current SOP belongs to this task, navigate to first available SOP
-  const wasViewing = task.sopSequence.some(slot => slot.established && slot.sopId === state.currentSopId);
-  if (wasViewing) navigateToFirstAvailable();
+  const task = state.sections.active.find(t => t.taskId === taskId);
+  if (task) {
+    // A task can't be completed while it still has unestablished SOP slots.
+    if (task.sopSequence.some(slot => !slot.established)) {
+      showToast("This task still has unestablished SOPs — resolve them before marking it completed.");
+      return;
+    }
+    // Completing the task completes every SOP under it that isn't already done,
+    // remembering which ones so un-completing can undo exactly those.
+    const cascaded = [];
+    for (const slot of task.sopSequence) {
+      if (slot.established && slot.sopId && !state.completedSops.has(slot.sopId)) {
+        state.completedSops.add(slot.sopId);
+        cascaded.push(slot.sopId);
+      }
+    }
+    state.taskCascadedSops[taskId] = cascaded;
+  }
 
-  closeModals();
+  state.completedTasks.add(taskId);
   renderSidebar();
+}
+
+// Completing a SOP marks its card green in place. Checking again un-completes it.
+function toggleSopComplete(sopId) {
+  if (state.completedSops.has(sopId)) {
+    state.completedSops.delete(sopId);
+  } else {
+    state.completedSops.add(sopId);
+  }
+  renderActiveSection();
 }
 
 // The assistant adds a task to Pending (used by both modes' scripted beats).
@@ -358,15 +417,15 @@ function scrollTaskIntoView(taskId) {
   });
 }
 
-// One scripted beat: the assistant surfaces a task into Pending. In automated
-// mode it then moves to Active on its own; in ambient mode the specialist must.
+// One scripted beat: the assistant surfaces a task. In ambient mode it lands in
+// Suggestions for the specialist to promote; in automated mode (no Suggestions
+// section) it goes straight into Tasks.
 const AUTO_PROMOTE_DELAY = 800;
 function aiSurface(taskId, { after = null } = {}) {
-  addToPending(taskId, { after });
   if (state.mode === 'automated') {
-    setTimeout(() => {
-      if (state.sections.pending.includes(taskId)) surfaceTask(taskId, { after });
-    }, AUTO_PROMOTE_DELAY);
+    surfaceTask(taskId, { after });
+  } else {
+    addToPending(taskId, { after });
   }
 }
 
@@ -432,32 +491,18 @@ function navigateToFirstAvailable() {
   document.getElementById('breadcrumb-sep').style.display = 'none';
 }
 
-// ── Task Action Modal ──────────────────────────────────────────────────────
-
-function showTaskActionModal(taskId, anchorEl) {
-  closeModals();
-  const rect = anchorEl.getBoundingClientRect();
-
-  const overlay = document.createElement('div');
-  overlay.className = 'modal-overlay';
-  document.body.appendChild(overlay);
-
-  const isScratched = state.scratched.has(taskId);
-  const isActive = state.sections.active.some(t => t.taskId === taskId);
-
-  const modal = document.createElement('div');
-  modal.className = 'task-modal';
-  modal.style.top = `${rect.bottom + window.scrollY + 8}px`;
-  modal.style.left = `${rect.left + window.scrollX}px`;
-  modal.innerHTML = isScratched ? `
-    <button class="modal-btn filled" data-action="restore" data-task-id="${taskId}">Restore</button>
-  ` : `
-    <button class="modal-btn outlined" data-action="scratch" data-task-id="${taskId}">Dismiss</button>
-    ${isActive ? `<button class="modal-btn filled" data-action="complete" data-task-id="${taskId}">Mark as Completed</button>` : ''}
-  `;
-  document.body.appendChild(modal);
-
-  overlay.addEventListener('click', closeModals);
+// Advance from the SOP currently in view to the first SOP of the next
+// (non-dismissed) Task in the Tasks list.
+function navigateToNextTask() {
+  const list = state.sections.active;
+  const idx = list.findIndex(t =>
+    t.sopSequence.some(slot => slot.established && slot.sopId === state.currentSopId)
+  );
+  for (let i = idx + 1; i < list.length; i++) {
+    if (state.scratched.has(list[i].taskId)) continue;
+    const slot = list[i].sopSequence.find(s => s.established && s.sopId);
+    if (slot) { navigateTo(slot.sopId); return; }
+  }
 }
 
 // ── Add Task Modal ─────────────────────────────────────────────────────────
@@ -491,18 +536,14 @@ function filterTaskResults(query) {
   if (!container) return;
   const q = query.toLowerCase();
   const activeIds = new Set(state.sections.active.map(t => t.taskId));
-  const completedIds = new Set(state.sections.completed.map(t => t.taskId));
 
   let html = '';
   for (const [id, group] of Object.entries(TASK_GROUPS)) {
     if (q && !group.title.toLowerCase().includes(q)) continue;
     const isActive = activeIds.has(id);
-    const isCompleted = completedIds.has(id);
-    const disabled = isActive || isCompleted;
-    html += `<div class="task-result-item${disabled ? ' disabled' : ''}" ${!disabled ? `data-add-task-id="${id}"` : ''}>
+    html += `<div class="task-result-item${isActive ? ' disabled' : ''}" ${!isActive ? `data-add-task-id="${id}"` : ''}>
       <span>${esc(group.title)}</span>
       ${isActive ? '<span class="task-result-badge">Active</span>' : ''}
-      ${isCompleted ? '<span class="task-result-badge">Completed</span>' : ''}
     </div>`;
   }
   if (!html) html = '<div class="task-result-empty">No tasks found</div>';
@@ -613,42 +654,61 @@ document.addEventListener('click', (e) => {
   }
   pendingClickData = null;
 
-  // Nav button (SOP link)
+  // Next Task nav button (advance to first SOP of the next Task)
+  const nextTaskBtn = e.target.closest('.next-task-btn');
+  if (nextTaskBtn) {
+    navigateToNextTask();
+    return;
+  }
+
+  // Nav button (SOP link) in the procedure body
   const navBtn = e.target.closest('.nav-btn');
-  if (navBtn) {
+  if (navBtn && navBtn.dataset.sopId) {
     navigateTo(navBtn.dataset.sopId);
     return;
   }
 
-  // Established SOP card in sidebar
-  const sopLink = e.target.closest('.sop-link[data-sop-id]');
-  if (sopLink) {
-    navigateTo(sopLink.dataset.sopId);
+  // Suggestion card — accept (promote into Tasks)
+  const suggestion = e.target.closest('.task-card.is-suggestion[data-task-id]');
+  if (suggestion) {
+    surfaceTask(suggestion.dataset.taskId);
     return;
   }
 
-  // Task card in active section
-  const taskCard = e.target.closest('.task-card[data-task-id]');
-  if (taskCard) {
-    showTaskActionModal(taskCard.dataset.taskId, taskCard);
+  // Task card checkbox — toggle completion
+  const taskCheck = e.target.closest('.card-check[data-check-task-id]');
+  if (taskCheck) {
+    const taskId = taskCheck.dataset.checkTaskId;
+    if (state.scratched.has(taskId)) return; // dismissed: checkbox inert
+    toggleTaskComplete(taskId);
     return;
   }
 
-  // Modal action buttons
-  const modalBtn = e.target.closest('.modal-btn[data-action]');
-  if (modalBtn) {
-    const action = modalBtn.dataset.action;
-    const taskId = modalBtn.dataset.taskId;
-    if (action === 'complete') completeTask(taskId);
-    else if (action === 'scratch') scratchTask(taskId);
-    else if (action === 'restore') restoreTask(taskId);
+  // Task card close icon — dismiss
+  const taskClose = e.target.closest('[data-close-task-id]');
+  if (taskClose) {
+    scratchTask(taskClose.dataset.closeTaskId);
     return;
   }
 
-  // Pending add button
-  const addPending = e.target.closest('[data-add-task-id]');
-  if (addPending) {
-    surfaceTask(addPending.dataset.addTaskId);
+  // Task card restore icon — restore a dismissed task
+  const taskRestore = e.target.closest('[data-restore-task-id]');
+  if (taskRestore) {
+    restoreTask(taskRestore.dataset.restoreTaskId);
+    return;
+  }
+
+  // SOP card checkbox — toggle SOP completion
+  const sopCheck = e.target.closest('.sop-check[data-check-sop-id]');
+  if (sopCheck) {
+    toggleSopComplete(sopCheck.dataset.checkSopId);
+    return;
+  }
+
+  // SOP card body — navigate to that SOP
+  const sopCard = e.target.closest('.sop-card[data-sop-id]');
+  if (sopCard) {
+    navigateTo(sopCard.dataset.sopId);
     return;
   }
 
@@ -711,8 +771,8 @@ function updateTriggerButton() {
   btn.style.display = 'flex'; // the assistant listens in both modes
   const done = scriptStep >= SCRIPT.length;
   btn.disabled = done;
-  btn.querySelector('.trigger-label').textContent = done ? 'Call complete' : 'Next';
-  btn.querySelector('.trigger-arrow').style.display = done ? 'none' : '';
+  btn.querySelector('.trigger-label').textContent = done ? 'Call complete' : 'Trigger';
+  btn.querySelector('.trigger-icon').style.display = done ? 'none' : '';
 }
 
 document.getElementById('trigger-btn').addEventListener('click', fireNext);
@@ -725,8 +785,14 @@ function setMode(mode) {
   document.querySelectorAll('.mode-option').forEach(b =>
     b.classList.toggle('active', b.dataset.mode === mode)
   );
-  // Switching modes does NOT reset the board — it only changes how future
-  // surfaced tasks behave. Refresh the page for a clean start.
+  document.body.classList.toggle('mode-automated', mode === 'automated');
+
+  // Automated mode has no Suggestions section, so any pending suggestions are
+  // promoted into Tasks when switching to it.
+  if (mode === 'automated' && state.sections.pending.length) {
+    [...state.sections.pending].forEach(taskId => surfaceTask(taskId));
+  }
+  renderSidebar();
 }
 
 document.getElementById('mode-toggle').addEventListener('click', (e) => {
