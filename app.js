@@ -224,15 +224,14 @@ function sopCardHtml(slot) {
 
   let cls = 'card sop-card';
   let check = 'check_box_outline_blank';
-  let trailing = 'chevron_forward';
+  // The current SOP shows no trailing indicator.
+  let trailing = isCurrent ? '' : 'chevron_forward';
 
   if (completed) {
     cls += ' is-completed';
     check = 'check_box';
-    if (isCurrent) trailing = 'distance';
   } else if (isCurrent) {
     cls += ' is-current';
-    trailing = 'distance';
   } else {
     cls += ' is-established';
   }
@@ -240,7 +239,7 @@ function sopCardHtml(slot) {
   return `<div class="${cls}" data-sop-id="${sopId}">
     <span class="material-symbols-outlined card-icon card-check sop-check" data-check-sop-id="${sopId}">${check}</span>
     <span class="card-label">${esc(sopTitle)}</span>
-    <span class="material-symbols-outlined card-icon card-trailing">${trailing}</span>
+    ${trailing ? `<span class="material-symbols-outlined card-icon card-trailing">${trailing}</span>` : ''}
   </div>`;
 }
 
